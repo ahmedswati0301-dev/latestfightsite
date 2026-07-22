@@ -1,4 +1,3 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Flame, Play, Sun, Moon, X, Lock, ShieldAlert, Send } from "lucide-react";
 import heroImage from "../assests/hero.png";
@@ -24,9 +23,7 @@ import trendingPoster2 from "../assests/trendingnowposter2.png";
 import trendingPoster3 from "../assests/trendingnowposter3.png";
 import trendingPoster4 from "../assests/trendingnowposter4.png";
 
-export const Route = createFileRoute("/")({
-  component: Index,
-});
+export default Index;
 
 type Clip = { id: number; title: string; tag: string; views: string; duration: string; video: string; poster: string };
 
@@ -221,43 +218,6 @@ function Index() {
         </div>
       </section>
 
-      {/* Featured Content Grid */}
-      <section id="clips" className="mx-auto max-w-7xl px-4 py-12">
-        <div className="mb-6 flex items-end justify-between">
-          <h2 className="font-display text-3xl sm:text-4xl">Featured <span className="text-blood">Clips</span></h2>
-          <span className="text-xs uppercase tracking-widest text-muted-foreground">Updated 12m ago</span>
-        </div>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {CLIPS.map((c) => (
-            <button
-              key={c.id}
-              onClick={() => setOpenClip(c)}
-              className="group relative overflow-hidden rounded-xl border border-border bg-card text-left transition hover:border-blood/60 hover:shadow-[0_0_30px_-8px_var(--blood-glow)]"
-            >
-              <div className="relative aspect-video bg-obsidian">
-                <img src={c.poster} alt={c.title} className="absolute inset-0 h-full w-full object-cover" />
-                <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(220,38,38,0.25),transparent_60%)]" />
-                <div className="absolute inset-0 grid place-items-center opacity-90 transition group-hover:scale-110">
-                  <span className="grid h-14 w-14 place-items-center rounded-full bg-black/60 backdrop-blur">
-                    <Play className="ml-0.5 h-6 w-6 fill-white text-white" />
-                  </span>
-                </div>
-                <span className="absolute left-3 top-3 rounded bg-blood px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
-                  {c.tag}
-                </span>
-                <span className="absolute bottom-3 right-3 rounded bg-black/70 px-1.5 py-0.5 text-xs font-semibold text-white">
-                  {c.duration}
-                </span>
-              </div>
-              <div className="p-3">
-                <h3 className="font-display text-lg leading-tight">{c.title}</h3>
-                <p className="mt-0.5 text-xs uppercase tracking-widest text-muted-foreground">{c.views} views</p>
-              </div>
-            </button>
-          ))}
-        </div>
-      </section>
-
       {/* Ad Zone 3: Native Ad Feed */}
       <section className="mx-auto max-w-7xl px-4 py-12">
         <div className="mb-6 flex items-end justify-between">
@@ -296,6 +256,43 @@ function Index() {
               </button>
             )
           )}
+        </div>
+      </section>
+
+      {/* Featured Content Grid */}
+      <section id="clips" className="mx-auto max-w-7xl px-4 py-12">
+        <div className="mb-6 flex items-end justify-between">
+          <h2 className="font-display text-3xl sm:text-4xl">Featured <span className="text-blood">Clips</span></h2>
+          <span className="text-xs uppercase tracking-widest text-muted-foreground">Updated 12m ago</span>
+        </div>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {CLIPS.map((c) => (
+            <button
+              key={c.id}
+              onClick={() => setOpenClip(c)}
+              className="group relative overflow-hidden rounded-xl border border-border bg-card text-left transition hover:border-blood/60 hover:shadow-[0_0_30px_-8px_var(--blood-glow)]"
+            >
+              <div className="relative aspect-video bg-obsidian">
+                <img src={c.poster} alt={c.title} className="absolute inset-0 h-full w-full object-cover" />
+                <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(220,38,38,0.25),transparent_60%)]" />
+                <div className="absolute inset-0 grid place-items-center opacity-90 transition group-hover:scale-110">
+                  <span className="grid h-14 w-14 place-items-center rounded-full bg-black/60 backdrop-blur">
+                    <Play className="ml-0.5 h-6 w-6 fill-white text-white" />
+                  </span>
+                </div>
+                <span className="absolute left-3 top-3 rounded bg-blood px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+                  {c.tag}
+                </span>
+                <span className="absolute bottom-3 right-3 rounded bg-black/70 px-1.5 py-0.5 text-xs font-semibold text-white">
+                  {c.duration}
+                </span>
+              </div>
+              <div className="p-3">
+                <h3 className="font-display text-lg leading-tight">{c.title}</h3>
+                <p className="mt-0.5 text-xs uppercase tracking-widest text-muted-foreground">{c.views} views</p>
+              </div>
+            </button>
+          ))}
         </div>
       </section>
 
