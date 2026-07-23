@@ -308,7 +308,7 @@ function Index() {
             Uncensored fights, unreleased clips, and early drops — for members only.
           </p>
           <a
-            href="#"
+            href="https://consciousdunkvastly.com/hu3d2ui1?key=c6dfa5e4b94e4987e31e7c7c7502de12"
             className="btn-blood btn-blood-hover mt-8 inline-flex items-center gap-3 rounded-xl px-8 py-4 text-sm font-bold uppercase tracking-wider sm:text-base"
           >
             <Send className="h-5 w-5" />
