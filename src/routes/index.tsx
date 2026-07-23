@@ -149,7 +149,7 @@ function Index() {
         <div className="relative mx-auto max-w-7xl px-4 pt-10 pb-14 sm:pt-16 sm:pb-24">
           <div className="max-w-3xl relative z-10">
             <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-blood/40 bg-blood/10 px-3 py-1 text-xs font-bold uppercase tracking-widest text-blood">
-              <Flame className="h-3.5 w-3.5" /> New drops every 6 hours
+              <Flame className="h-3.5 w-3.5" /> New drops every 3 hours
             </div>
             <h1 className="font-display text-5xl leading-[0.95] sm:text-7xl md:text-8xl">
               Exclusive Street Fights,
